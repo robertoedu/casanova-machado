@@ -133,22 +133,12 @@ export default function Navbar() {
               sx={{ display: { xs: "none", md: "flex" } }}
             >
               {ROUTE_LINKS.map(({ label, to }) => (
-                <Button
-                  key={to}
-                  component={NavLink}
-                  to={to}
-                  sx={linkSx}
-                >
+                <Button key={to} component={NavLink} to={to} sx={linkSx}>
                   {label}
                 </Button>
               ))}
               {ANCHOR_LINKS.map(({ label, href }) => (
-                <Button
-                  key={href}
-                  component="a"
-                  href={href}
-                  sx={linkSx}
-                >
+                <Button key={href} component="a" href={href} sx={linkSx}>
                   {label}
                 </Button>
               ))}
@@ -251,7 +241,10 @@ export default function Navbar() {
               sx={{
                 borderRadius: 1.5,
                 mb: 0.25,
-                "&.active": { color: "secondary.main", bgcolor: "rgba(47,93,80,0.07)" },
+                "&.active": {
+                  color: "secondary.main",
+                  bgcolor: "rgba(47,93,80,0.07)",
+                },
               }}
             >
               <ListItemText

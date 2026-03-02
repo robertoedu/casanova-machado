@@ -38,7 +38,8 @@ export default function App() {
               color: "#fff",
               zIndex: 1500,
               boxShadow: "0 6px 24px rgba(37,211,102,0.50)",
-              transition: "transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease",
+              transition:
+                "transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease",
               "&:hover": {
                 bgcolor: "#1EBE5D",
                 transform: "scale(1.1)",

@@ -1,11 +1,24 @@
 // ============================================================
 // ProjectsToolbar — busca + filtros por categoria + contador
 // ============================================================
-import { Box, TextField, Typography, Stack, InputAdornment } from "@mui/material";
+import {
+  Box,
+  TextField,
+  Typography,
+  Stack,
+  InputAdornment,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import PillFilter from "../ui/PillFilter";
 
-export default function ProjectsToolbar({ search, setSearch, filter, setFilter, categories, total }) {
+export default function ProjectsToolbar({
+  search,
+  setSearch,
+  filter,
+  setFilter,
+  categories,
+  total,
+}) {
   return (
     <Box
       sx={{
@@ -32,12 +45,17 @@ export default function ProjectsToolbar({ search, setSearch, filter, setFilter, 
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ fontSize: "1.1rem", color: "text.disabled" }} />
+                <SearchIcon
+                  sx={{ fontSize: "1.1rem", color: "text.disabled" }}
+                />
               </InputAdornment>
             ),
           }}
         />
-        <Typography variant="body2" sx={{ color: "text.disabled", whiteSpace: "nowrap" }}>
+        <Typography
+          variant="body2"
+          sx={{ color: "text.disabled", whiteSpace: "nowrap" }}
+        >
           {total} {total === 1 ? "projeto" : "projetos"}
         </Typography>
       </Stack>

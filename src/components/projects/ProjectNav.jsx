@@ -44,7 +44,10 @@ export default function ProjectNav({ currentSlug }) {
         >
           <ArrowBackIcon sx={{ fontSize: "1rem" }} />
           <Box>
-            <Typography variant="caption" sx={{ display: "block", color: "text.disabled" }}>
+            <Typography
+              variant="caption"
+              sx={{ display: "block", color: "text.disabled" }}
+            >
               Anterior
             </Typography>
             <Typography variant="body2" sx={{ fontWeight: 500 }}>
@@ -73,7 +76,10 @@ export default function ProjectNav({ currentSlug }) {
           }}
         >
           <Box>
-            <Typography variant="caption" sx={{ display: "block", color: "text.disabled" }}>
+            <Typography
+              variant="caption"
+              sx={{ display: "block", color: "text.disabled" }}
+            >
               Próximo
             </Typography>
             <Typography variant="body2" sx={{ fontWeight: 500 }}>

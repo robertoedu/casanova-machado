@@ -48,7 +48,9 @@ export default function HeroSection() {
         },
       }}
     >
-      <Container sx={{ position: "relative", zIndex: 1, py: { xs: 10, md: 6 } }}>
+      <Container
+        sx={{ position: "relative", zIndex: 1, py: { xs: 10, md: 6 } }}
+      >
         {/* ── PROOF STRIP TOPO ─────────────────────────────── */}
         <Stack
           direction="row"
@@ -69,13 +71,19 @@ export default function HeroSection() {
               sx={{
                 pr: 3,
                 mr: 3,
-                borderRight: i < PROOF.length - 1 ? "1px solid rgba(255,255,255,0.12)" : "none",
+                borderRight:
+                  i < PROOF.length - 1
+                    ? "1px solid rgba(255,255,255,0.12)"
+                    : "none",
               }}
             >
               <Typography sx={{ fontSize: "1rem" }}>{p.icon}</Typography>
               <Typography
                 variant="caption"
-                sx={{ color: "rgba(255,255,255,0.55)", letterSpacing: "0.06em" }}
+                sx={{
+                  color: "rgba(255,255,255,0.55)",
+                  letterSpacing: "0.06em",
+                }}
               >
                 {p.label}
               </Typography>
@@ -92,9 +100,19 @@ export default function HeroSection() {
           {/* Texto */}
           <Box sx={{ flex: "1 1 52%", maxWidth: 640 }}>
             {/* Eyebrow */}
-            <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 3 }}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              spacing={1.5}
+              sx={{ mb: 3 }}
+            >
               <Box
-                sx={{ width: 28, height: 2, bgcolor: "secondary.light", flexShrink: 0 }}
+                sx={{
+                  width: 28,
+                  height: 2,
+                  bgcolor: "secondary.light",
+                  flexShrink: 0,
+                }}
               />
               <Typography
                 variant="subtitle1"
@@ -180,7 +198,11 @@ export default function HeroSection() {
             >
               <Typography
                 variant="caption"
-                sx={{ color: "rgba(255,255,255,0.14)", letterSpacing: "0.1em", zIndex: 1 }}
+                sx={{
+                  color: "rgba(255,255,255,0.14)",
+                  letterSpacing: "0.1em",
+                  zIndex: 1,
+                }}
               >
                 IMAGEM DO PROJETO
               </Typography>
@@ -228,7 +250,10 @@ export default function HeroSection() {
               </Typography>
               <Typography
                 variant="caption"
-                sx={{ color: "rgba(255,255,255,0.38)", letterSpacing: "0.05em" }}
+                sx={{
+                  color: "rgba(255,255,255,0.38)",
+                  letterSpacing: "0.05em",
+                }}
               >
                 {s.label}
               </Typography>

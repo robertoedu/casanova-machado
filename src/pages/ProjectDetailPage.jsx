@@ -27,7 +27,10 @@ import { WHATSAPP_URL } from "../constants";
 function Sidebar({ project }) {
   const specs = [
     { label: "Categoria", value: project.category },
-    { label: "Área total", value: project.areaM2 ? `${project.areaM2} m²` : null },
+    {
+      label: "Área total",
+      value: project.areaM2 ? `${project.areaM2} m²` : null,
+    },
     { label: "Localização", value: project.location },
     { label: "Ano", value: project.year },
   ].filter((s) => s.value);
@@ -48,13 +51,23 @@ function Sidebar({ project }) {
           <Box sx={{ mb: 3 }}>
             <Typography
               variant="subtitle1"
-              sx={{ color: "text.disabled", mb: 1.5, fontSize: "0.64rem", letterSpacing: "0.14em" }}
+              sx={{
+                color: "text.disabled",
+                mb: 1.5,
+                fontSize: "0.64rem",
+                letterSpacing: "0.14em",
+              }}
             >
               ESCOPO DO PROJETO
             </Typography>
             <Stack spacing={1}>
               {project.scope.map((s) => (
-                <Stack key={s} direction="row" spacing={1} alignItems="flex-start">
+                <Stack
+                  key={s}
+                  direction="row"
+                  spacing={1}
+                  alignItems="flex-start"
+                >
                   <Box
                     sx={{
                       width: 6,
@@ -83,17 +96,28 @@ function Sidebar({ project }) {
           <Box sx={{ mb: 3 }}>
             <Typography
               variant="subtitle1"
-              sx={{ color: "text.disabled", mb: 1.5, fontSize: "0.64rem", letterSpacing: "0.14em" }}
+              sx={{
+                color: "text.disabled",
+                mb: 1.5,
+                fontSize: "0.64rem",
+                letterSpacing: "0.14em",
+              }}
             >
               FICHA TÉCNICA
             </Typography>
             <Stack spacing={1.5} divider={<Divider />}>
               {specs.map((s) => (
                 <Box key={s.label}>
-                  <Typography variant="caption" sx={{ color: "text.disabled", display: "block" }}>
+                  <Typography
+                    variant="caption"
+                    sx={{ color: "text.disabled", display: "block" }}
+                  >
                     {s.label}
                   </Typography>
-                  <Typography variant="body2" sx={{ fontWeight: 600, mt: "2px" }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ fontWeight: 600, mt: "2px" }}
+                  >
                     {s.value}
                   </Typography>
                 </Box>
@@ -115,7 +139,12 @@ function Sidebar({ project }) {
         </PrimaryButton>
         <Typography
           variant="caption"
-          sx={{ display: "block", textAlign: "center", mt: 1, color: "text.disabled" }}
+          sx={{
+            display: "block",
+            textAlign: "center",
+            mt: 1,
+            color: "text.disabled",
+          }}
         >
           Resposta em até 1 dia útil
         </Typography>
@@ -179,7 +208,10 @@ function ProjectNav({ currentSlug }) {
             <ArrowBackIcon sx={{ fontSize: "1rem" }} />
           </Avatar>
           <Box sx={{ minWidth: 0 }}>
-            <Typography variant="caption" sx={{ color: "text.disabled", display: "block" }}>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.disabled", display: "block" }}
+            >
               Anterior
             </Typography>
             <Typography
@@ -197,7 +229,12 @@ function ProjectNav({ currentSlug }) {
               <Chip
                 label={prev.category}
                 size="small"
-                sx={{ height: 18, mt: 0.5, fontSize: "0.62rem", bgcolor: "background.default" }}
+                sx={{
+                  height: 18,
+                  mt: 0.5,
+                  fontSize: "0.62rem",
+                  bgcolor: "background.default",
+                }}
               />
             )}
           </Box>
@@ -232,7 +269,10 @@ function ProjectNav({ currentSlug }) {
           }}
         >
           <Box sx={{ minWidth: 0, textAlign: "right" }}>
-            <Typography variant="caption" sx={{ color: "text.disabled", display: "block" }}>
+            <Typography
+              variant="caption"
+              sx={{ color: "text.disabled", display: "block" }}
+            >
               Próximo
             </Typography>
             <Typography
@@ -292,10 +332,18 @@ export default function ProjectDetailPage() {
   if (!project) return null;
 
   return (
-    <Box component="main" sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
-
+    <Box
+      component="main"
+      sx={{ bgcolor: "background.default", minHeight: "100vh" }}
+    >
       {/* ── HEADER ────────────────────────────────────────── */}
-      <Box sx={{ bgcolor: "primary.main", pt: { xs: 10, md: 13 }, pb: { xs: 4, md: 6 } }}>
+      <Box
+        sx={{
+          bgcolor: "primary.main",
+          pt: { xs: 10, md: 13 },
+          pb: { xs: 4, md: 6 },
+        }}
+      >
         <Container>
           {/* Breadcrumb */}
           <Breadcrumbs
@@ -324,10 +372,14 @@ export default function ProjectDetailPage() {
                   {label}
                 </Typography>
               ) : (
-                <Typography key={label} variant="caption" sx={{ color: "rgba(255,255,255,0.55)" }}>
+                <Typography
+                  key={label}
+                  variant="caption"
+                  sx={{ color: "rgba(255,255,255,0.55)" }}
+                >
                   {label}
                 </Typography>
-              )
+              ),
             )}
           </Breadcrumbs>
 
@@ -337,7 +389,12 @@ export default function ProjectDetailPage() {
               <Chip
                 label={project.category}
                 size="small"
-                sx={{ bgcolor: "secondary.main", color: "#fff", fontWeight: 700, fontSize: "0.7rem" }}
+                sx={{
+                  bgcolor: "secondary.main",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "0.7rem",
+                }}
               />
             )}
             {project.areaM2 && (
@@ -345,7 +402,11 @@ export default function ProjectDetailPage() {
                 label={`${project.areaM2} m²`}
                 size="small"
                 variant="outlined"
-                sx={{ color: "rgba(255,255,255,0.55)", borderColor: "rgba(255,255,255,0.18)", fontSize: "0.7rem" }}
+                sx={{
+                  color: "rgba(255,255,255,0.55)",
+                  borderColor: "rgba(255,255,255,0.18)",
+                  fontSize: "0.7rem",
+                }}
               />
             )}
             {project.year && (
@@ -353,7 +414,11 @@ export default function ProjectDetailPage() {
                 label={project.year}
                 size="small"
                 variant="outlined"
-                sx={{ color: "rgba(255,255,255,0.55)", borderColor: "rgba(255,255,255,0.18)", fontSize: "0.7rem" }}
+                sx={{
+                  color: "rgba(255,255,255,0.55)",
+                  borderColor: "rgba(255,255,255,0.18)",
+                  fontSize: "0.7rem",
+                }}
               />
             )}
           </Stack>
@@ -371,7 +436,10 @@ export default function ProjectDetailPage() {
           </Typography>
 
           {project.short && (
-            <Typography variant="body1" sx={{ color: "rgba(255,255,255,0.52)", maxWidth: 580 }}>
+            <Typography
+              variant="body1"
+              sx={{ color: "rgba(255,255,255,0.52)", maxWidth: 580 }}
+            >
               {project.short}
             </Typography>
           )}
@@ -379,7 +447,12 @@ export default function ProjectDetailPage() {
           {project.location && (
             <Typography
               variant="caption"
-              sx={{ display: "block", mt: 1.5, color: "rgba(255,255,255,0.3)", letterSpacing: "0.05em" }}
+              sx={{
+                display: "block",
+                mt: 1.5,
+                color: "rgba(255,255,255,0.3)",
+                letterSpacing: "0.05em",
+              }}
             >
               {project.location}
             </Typography>

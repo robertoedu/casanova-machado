@@ -53,7 +53,12 @@ export default function Section({
               >
                 {!centered && (
                   <Box
-                    sx={{ width: 22, height: 2, bgcolor: "secondary.main", flexShrink: 0 }}
+                    sx={{
+                      width: 22,
+                      height: 2,
+                      bgcolor: "secondary.main",
+                      flexShrink: 0,
+                    }}
                   />
                 )}
                 <Typography variant="subtitle1" sx={{ color: labelColor }}>
@@ -62,7 +67,10 @@ export default function Section({
               </Stack>
             )}
             {title && (
-              <Typography variant="h2" sx={{ color: textColor, mb: subtitle ? 1.5 : 0 }}>
+              <Typography
+                variant="h2"
+                sx={{ color: textColor, mb: subtitle ? 1.5 : 0 }}
+              >
                 {title}
               </Typography>
             )}

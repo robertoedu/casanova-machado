@@ -19,7 +19,11 @@ function OverlayCard({ project }) {
       to={`/projetos/${project.slug}`}
       aria-label={`Ver projeto: ${project.title}`}
       sx={{
-        flex: { xs: "1 1 100%", sm: "1 1 calc(50% - 8px)", md: "1 1 calc(33.33% - 11px)" },
+        flex: {
+          xs: "1 1 100%",
+          sm: "1 1 calc(50% - 8px)",
+          md: "1 1 calc(33.33% - 11px)",
+        },
         minWidth: 0,
         position: "relative",
         borderRadius: 4,

@@ -58,7 +58,11 @@ export default function ServicesSection() {
               key={s.n}
               elevation={0}
               sx={{
-                flex: { xs: "1 1 100%", sm: "1 1 calc(50% - 8px)", md: "1 1 calc(20% - 13px)" },
+                flex: {
+                  xs: "1 1 100%",
+                  sm: "1 1 calc(50% - 8px)",
+                  md: "1 1 calc(20% - 13px)",
+                },
                 minWidth: { md: 140 },
                 p: { xs: 3, md: 3.5 },
                 border: "1px solid",

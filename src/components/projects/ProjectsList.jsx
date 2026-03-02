@@ -7,7 +7,10 @@ import ProjectCard from "./ProjectCard";
 export default function ProjectsList({ projects }) {
   if (!projects.length) {
     return (
-      <Typography variant="body1" sx={{ color: "text.secondary", py: 6, textAlign: "center" }}>
+      <Typography
+        variant="body1"
+        sx={{ color: "text.secondary", py: 6, textAlign: "center" }}
+      >
         Nenhum projeto encontrado para os filtros selecionados.
       </Typography>
     );

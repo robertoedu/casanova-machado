@@ -40,8 +40,18 @@ export default function ManifestoSection() {
       <Container sx={{ position: "relative", zIndex: 1, maxWidth: "md" }}>
         {/* Eyebrow */}
         <Stack direction="row" alignItems="center" spacing={1.5} sx={{ mb: 5 }}>
-          <Box sx={{ width: 22, height: 2, bgcolor: "secondary.light", flexShrink: 0 }} />
-          <Typography variant="subtitle1" sx={{ color: "rgba(255,255,255,0.38)" }}>
+          <Box
+            sx={{
+              width: 22,
+              height: 2,
+              bgcolor: "secondary.light",
+              flexShrink: 0,
+            }}
+          />
+          <Typography
+            variant="subtitle1"
+            sx={{ color: "rgba(255,255,255,0.38)" }}
+          >
             Manifesto
           </Typography>
         </Stack>
@@ -54,14 +64,13 @@ export default function ManifestoSection() {
               variant="body1"
               sx={{
                 color:
-                  i === 0
-                    ? "rgba(255,255,255,0.92)"
-                    : "rgba(255,255,255,0.52)",
+                  i === 0 ? "rgba(255,255,255,0.92)" : "rgba(255,255,255,0.52)",
                 fontSize:
                   i === 0
                     ? { xs: "1.25rem", md: "1.5rem" }
                     : { xs: "1rem", md: "1.1rem" },
-                fontFamily: i === 0 ? '"Playfair Display", serif' : '"Inter", sans-serif',
+                fontFamily:
+                  i === 0 ? '"Playfair Display", serif' : '"Inter", sans-serif',
                 fontWeight: i === 0 ? 700 : 400,
                 lineHeight: 1.7,
                 mb: i < BLOCKS.length - 1 ? { xs: 2.5, md: 3 } : 0,

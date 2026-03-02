@@ -17,7 +17,10 @@ import ClearIcon from "@mui/icons-material/Clear";
 import { projects } from "../data/projects";
 import ProjectCard from "../components/projects/ProjectCard";
 
-const CATEGORIES = ["Todos", ...new Set(projects.map((p) => p.category).filter(Boolean))];
+const CATEGORIES = [
+  "Todos",
+  ...new Set(projects.map((p) => p.category).filter(Boolean)),
+];
 
 export default function ProjectsPage() {
   const [search, setSearch] = useState("");
@@ -35,10 +38,18 @@ export default function ProjectsPage() {
   }, [search, filter]);
 
   return (
-    <Box component="main" sx={{ bgcolor: "background.default", minHeight: "100vh" }}>
-
+    <Box
+      component="main"
+      sx={{ bgcolor: "background.default", minHeight: "100vh" }}
+    >
       {/* ── HEADER ──────────────────────────────────────── */}
-      <Box sx={{ bgcolor: "primary.main", pt: { xs: 10, md: 13 }, pb: { xs: 5, md: 7 } }}>
+      <Box
+        sx={{
+          bgcolor: "primary.main",
+          pt: { xs: 10, md: 13 },
+          pb: { xs: 5, md: 7 },
+        }}
+      >
         <Container>
           <Typography
             variant="overline"
@@ -48,11 +59,18 @@ export default function ProjectsPage() {
           </Typography>
           <Typography
             variant="h2"
-            sx={{ color: "#fff", fontFamily: '"Playfair Display", serif', mb: 1.5 }}
+            sx={{
+              color: "#fff",
+              fontFamily: '"Playfair Display", serif',
+              mb: 1.5,
+            }}
           >
             Nossos projetos
           </Typography>
-          <Typography variant="body1" sx={{ color: "rgba(255,255,255,0.5)", maxWidth: 520 }}>
+          <Typography
+            variant="body1"
+            sx={{ color: "rgba(255,255,255,0.5)", maxWidth: 520 }}
+          >
             Residências, escritórios e reformas desenvolvidos com rigor técnico
             e identidade própria.
           </Typography>
@@ -60,7 +78,6 @@ export default function ProjectsPage() {
       </Box>
 
       <Container sx={{ py: { xs: 5, md: 7 } }}>
-
         {/* ── TOOLBAR ─────────────────────────────────── */}
         <Box sx={{ mb: 4 }}>
           {/* Busca */}
@@ -80,7 +97,9 @@ export default function ProjectsPage() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon sx={{ fontSize: "1.1rem", color: "text.disabled" }} />
+                    <SearchIcon
+                      sx={{ fontSize: "1.1rem", color: "text.disabled" }}
+                    />
                   </InputAdornment>
                 ),
                 endAdornment: search ? (
@@ -96,8 +115,12 @@ export default function ProjectsPage() {
                 ) : null,
               }}
             />
-            <Typography variant="body2" sx={{ color: "text.disabled", whiteSpace: "nowrap" }}>
-              {filtered.length} {filtered.length === 1 ? "resultado" : "resultados"}
+            <Typography
+              variant="body2"
+              sx={{ color: "text.disabled", whiteSpace: "nowrap" }}
+            >
+              {filtered.length}{" "}
+              {filtered.length === 1 ? "resultado" : "resultados"}
             </Typography>
           </Stack>
 
@@ -173,8 +196,15 @@ export default function ProjectsPage() {
             </Typography>
             <Chip
               label="Limpar filtros"
-              onClick={() => { setSearch(""); setFilter("Todos"); }}
-              sx={{ cursor: "pointer", bgcolor: "secondary.main", color: "#fff" }}
+              onClick={() => {
+                setSearch("");
+                setFilter("Todos");
+              }}
+              sx={{
+                cursor: "pointer",
+                bgcolor: "secondary.main",
+                color: "#fff",
+              }}
             />
           </Box>
         )}

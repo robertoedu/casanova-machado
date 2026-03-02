@@ -1,7 +1,15 @@
 // ============================================================
 // AboutSection — equipe (Vanessa/Xande) + como trabalhamos
 // ============================================================
-import { Box, Paper, Typography, Avatar, Chip, Stack, Divider } from "@mui/material";
+import {
+  Box,
+  Paper,
+  Typography,
+  Avatar,
+  Chip,
+  Stack,
+  Divider,
+} from "@mui/material";
 import Section from "../ui/Section";
 
 const TEAM = [
@@ -18,7 +26,11 @@ const TEAM = [
     name: "Xande",
     role: "Engenheiro Civil",
     bio: "Garante que cada projeto seja estruturalmente viável e executável. Integra a solução técnica à visão arquitetônica, evitando retrabalho e surpresas na obra.",
-    chips: ["Projetos estruturais", "Viabilidade técnica", "Obras e fiscalização"],
+    chips: [
+      "Projetos estruturais",
+      "Viabilidade técnica",
+      "Obras e fiscalização",
+    ],
     bg: "#0B0F14",
   },
 ];
@@ -88,10 +100,16 @@ export default function AboutSection() {
             <Typography variant="h3" sx={{ mb: 0.25 }}>
               {p.name}
             </Typography>
-            <Typography variant="body2" sx={{ color: "secondary.main", mb: 1.75, fontWeight: 600 }}>
+            <Typography
+              variant="body2"
+              sx={{ color: "secondary.main", mb: 1.75, fontWeight: 600 }}
+            >
               {p.role}
             </Typography>
-            <Typography variant="body2" sx={{ color: "text.secondary", mb: 2.5, lineHeight: 1.7 }}>
+            <Typography
+              variant="body2"
+              sx={{ color: "text.secondary", mb: 2.5, lineHeight: 1.7 }}
+            >
               {p.bio}
             </Typography>
 
@@ -150,8 +168,13 @@ export default function AboutSection() {
                 mr: { md: 3 },
                 pb: { xs: 3, md: 0 },
                 mb: { xs: i < STEPS.length - 1 ? 3 : 0, md: 0 },
-                borderBottom: { xs: i < STEPS.length - 1 ? "1px solid" : "none", md: "none" },
-                borderRight: { md: i < STEPS.length - 1 ? "1px solid" : "none" },
+                borderBottom: {
+                  xs: i < STEPS.length - 1 ? "1px solid" : "none",
+                  md: "none",
+                },
+                borderRight: {
+                  md: i < STEPS.length - 1 ? "1px solid" : "none",
+                },
                 borderColor: "divider",
               }}
             >
