@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#b0aba0"/>
+      <stop offset="100%" style="stop-color:#ccc8be"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <text x="400" y="295" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="bold" fill="rgba(255,255,255,0.85)">Casa Contemporânea 01 · Imagem 2</text>
+  <text x="400" y="325" text-anchor="middle" font-family="sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Placeholder</text>
+</svg>
