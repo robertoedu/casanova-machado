@@ -1,5 +1,44 @@
 /* estilos globais migrados para src/styles/global.css */
 
+/* ── SCROLLBAR PERSONALIZADA ────────────────────────────────
+   Paleta Bronze Estrutural:
+   thumb  → #9B7540 (bronze)
+   track  → #EBE8E0 (linen dark)
+   Firefox usa scrollbar-color / scrollbar-width
+──────────────────────────────────────────────────────────── */
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9B7540 #EBE8E0;
+}
+
+/* Chromium / Safari / Edge */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EBE8E0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9B7540;
+  border-radius: 99px;
+  border: 2px solid #EBE8E0; /* breathing room vs. track */
+  transition: background 220ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7A5B2E;
+}
+
+::-webkit-scrollbar-corner {
+  background: #EBE8E0;
+}
+
+
 a {
   font-weight: 500;
   color: #646cff;

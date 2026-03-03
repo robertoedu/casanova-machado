@@ -19,13 +19,13 @@ const TEAM = [
     role: "Arquiteta e Urbanista",
     bio: "Responsável pela concepção estética, funcionalidade dos espaços e toda a experiência visual do projeto. Cuida do que o cliente vê — e do que sente ao entrar no ambiente.",
     chips: ["Projetos residenciais", "Interiores", "3D e visualização"],
-    bg: "#2F5D50",
+    bg: "#9B7540",
   },
   {
     initials: "X",
     name: "Xande",
     role: "Engenheiro Civil",
-    bio: "Garante que cada projeto seja estruturalmente viável e executável. Integra a solução técnica à visão arquitetônica, evitando retrabalho e surpresas na obra.",
+    bio: "Garante que cada projeto seja estruturalmente viável e executável com melhor custo-benefício. Integra a solução técnica à visão arquitetônica desde o início, evitando retrabalho, gastos desnecessários e surpresas na obra.",
     chips: [
       "Projetos estruturais",
       "Viabilidade técnica",
@@ -60,8 +60,87 @@ export default function AboutSection() {
       variant="alt"
       label="Quem somos"
       title="Arquitetura e Engenharia no mesmo time"
-      subtitle="Dois profissionais, uma perspectiva integrada que elimina os ruídos entre projeto e execução."
+      subtitle="Duas expertises integradas desde o conceito — reduzindo custos, eliminando retrabalhos e garantindo que o projeto seja viável tecnicamente antes mesmo de ir para a obra. Economia e assertividade em cada decisão."
     >
+      {/* Box de destaque: por que arquitetura + engenharia */}
+      <Paper
+        elevation={0}
+        sx={{
+          p: { xs: 3, md: 4 },
+          mb: 4,
+          borderRadius: 3,
+          bgcolor: "secondary.main",
+          color: "#fff",
+          border: "none",
+          position: "relative",
+          overflow: "hidden",
+          "&::before": {
+            content: '""',
+            position: "absolute",
+            top: -40,
+            right: -40,
+            width: 180,
+            height: 180,
+            borderRadius: "50%",
+            bgcolor: "rgba(255,255,255,0.06)",
+            pointerEvents: "none",
+          },
+        }}
+      >
+        <Stack
+          direction={{ xs: "column", md: "row" }}
+          spacing={3}
+          alignItems={{ md: "center" }}
+          sx={{ position: "relative", zIndex: 1 }}
+        >
+          <Box sx={{ flex: "1 1 60%" }}>
+            <Typography
+              variant="h4"
+              sx={{ fontWeight: 700, mb: 1.5, color: "#fff" }}
+            >
+              Por que arquitetura + engenharia juntas?
+            </Typography>
+            <Typography
+              variant="body1"
+              sx={{ color: "rgba(255,255,255,0.85)", lineHeight: 1.7 }}
+            >
+              Projetos mais assertivos, menos retrabalho e{" "}
+              <strong>economia real</strong> — porque problemas estruturais são
+              resolvidos ainda no papel, não na obra. Você paga uma vez, recebe
+              duas expertises integradas.
+            </Typography>
+          </Box>
+          <Box
+            sx={{
+              flex: "1 1 40%",
+              display: "flex",
+              flexDirection: "column",
+              gap: 1.5,
+            }}
+          >
+            {[
+              "✓ Menos refações e retrabalhos",
+              "✓ Orçamentos mais realistas",
+              "✓ Prazos mais assertivos",
+            ].map((item) => (
+              <Typography
+                key={item}
+                variant="body2"
+                sx={{
+                  color: "rgba(255,255,255,0.95)",
+                  fontWeight: 600,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1,
+                }}
+              >
+                {item}
+              </Typography>
+            ))}
+          </Box>
+        </Stack>
+      </Paper>
+
       {/* Cards da equipe */}
       <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2.5, mb: 5 }}>
         {TEAM.map((p) => (

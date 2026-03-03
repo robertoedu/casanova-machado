@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider, CssBaseline, Fab, Tooltip } from "@mui/material";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -6,13 +7,25 @@ import Footer from "./components/layout/Footer";
 import LandingPage from "./pages/LandingPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import ProjectDetailPage from "./pages/ProjectDetailPage";
+import PageIntro from "./components/ui/PageIntro";
 import theme from "./theme/theme";
 import { WHATSAPP_URL } from "./constants";
 
 export default function App() {
+  // Mostra a intro apenas uma vez por sessão de navegador
+  const [introDone, setIntroDone] = useState(
+    () => sessionStorage.getItem("cm_intro") === "1",
+  );
+
+  function handleIntroDone() {
+    sessionStorage.setItem("cm_intro", "1");
+    setIntroDone(true);
+  }
+
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
+      {!introDone && <PageIntro onDone={handleIntroDone} />}
       <BrowserRouter>
         <Navbar />
         <Routes>

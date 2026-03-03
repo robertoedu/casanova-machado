@@ -15,9 +15,10 @@ const PROOF = [
 ];
 
 const STATS = [
-  { value: "30+", label: "Projetos entregues" },
+  { value: "30+", label: "Sonhos realizados" },
   { value: "5", label: "Anos de atuação" },
-  { value: "100%", label: "Clientes satisfeitos" },
+  { value: "+140m²", label: "Área construída" },
+  { value: "15+", label: "Obras acompanhadas" },
 ];
 
 export default function HeroSection() {
@@ -26,15 +27,28 @@ export default function HeroSection() {
       component="section"
       sx={{
         minHeight: "100vh",
-        bgcolor: "primary.main",
         color: "#fff",
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         position: "relative",
         overflow: "hidden",
-        /* orb de decoração */
+        /* panorama de fundo */
+        backgroundImage:
+          "url(https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=1600&h=900&fit=crop&q=90)",
+        backgroundSize: "cover",
+        backgroundPosition: "center 40%",
+        /* overlay escuro sobre a foto */
         "&::before": {
+          content: '""',
+          position: "absolute",
+          inset: 0,
+          background:
+            "linear-gradient(135deg, rgba(11,15,20,0.88) 0%, rgba(11,15,20,0.65) 50%, rgba(155,117,64,0.45) 100%)",
+          zIndex: 0,
+        },
+        /* orb de decoração */
+        "&::after": {
           content: '""',
           position: "absolute",
           top: "-120px",
@@ -42,7 +56,7 @@ export default function HeroSection() {
           width: 600,
           height: 600,
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${alpha("#2F5D50", 0.14)} 0%, transparent 68%)`,
+          background: `radial-gradient(circle, ${alpha("#9B7540", 0.2)} 0%, transparent 68%)`,
           pointerEvents: "none",
           zIndex: 0,
         },
@@ -98,7 +112,7 @@ export default function HeroSection() {
           alignItems={{ md: "center" }}
         >
           {/* Texto */}
-          <Box sx={{ flex: "1 1 52%", maxWidth: 640 }}>
+          <Box sx={{ flex: "1 1 100%", maxWidth: { md: 720 } }}>
             {/* Eyebrow */}
             <Stack
               direction="row"
@@ -172,53 +186,17 @@ export default function HeroSection() {
               </PrimaryButton>
             </Stack>
           </Box>
-
-          {/* Imagem / visual */}
-          <Box sx={{ flex: "1 1 42%", display: { xs: "none", md: "block" } }}>
-            <Paper
-              elevation={10}
-              sx={{
-                borderRadius: 4,
-                overflow: "hidden",
-                height: 500,
-                bgcolor: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                position: "relative",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                "&::after": {
-                  content: '""',
-                  position: "absolute",
-                  inset: 0,
-                  background:
-                    "linear-gradient(145deg, rgba(47,93,80,0.1) 0%, transparent 60%)",
-                },
-              }}
-            >
-              <Typography
-                variant="caption"
-                sx={{
-                  color: "rgba(255,255,255,0.14)",
-                  letterSpacing: "0.1em",
-                  zIndex: 1,
-                }}
-              >
-                IMAGEM DO PROJETO
-              </Typography>
-            </Paper>
-          </Box>
         </Stack>
 
         {/* ── STATS STRIP ──────────────────────────────────── */}
         <Box
           sx={{
             mt: { xs: 6, md: 8 },
-            pt: 3,
-            borderTop: "1px solid rgba(255,255,255,0.08)",
+            pt: 4,
+            borderTop: "2px solid rgba(255,255,255,0.12)",
             display: "flex",
             flexWrap: "wrap",
-            gap: { xs: 3, md: 0 },
+            gap: { xs: 4, md: 0 },
           }}
         >
           {STATS.map((s, i) => (
@@ -226,24 +204,46 @@ export default function HeroSection() {
               key={s.label}
               sx={{
                 flex: { xs: "1 1 40%", md: "1 1 0" },
-                pr: { md: 4 },
-                mr: { md: 4 },
+                pr: { md: 5 },
+                mr: { md: 5 },
                 borderRight: {
                   md:
                     i < STATS.length - 1
-                      ? "1px solid rgba(255,255,255,0.08)"
+                      ? "2px solid rgba(255,255,255,0.12)"
                       : "none",
+                },
+                position: "relative",
+                cursor: "default",
+                transition: "transform 280ms ease",
+                "&:hover": {
+                  transform: "translateY(-4px)",
+                },
+                "&::before": {
+                  content: '""',
+                  position: "absolute",
+                  top: -16,
+                  left: 0,
+                  width: 32,
+                  height: 3,
+                  bgcolor: "secondary.light",
+                  borderRadius: 2,
+                  opacity: 0,
+                  transition: "opacity 280ms ease",
+                },
+                "&:hover::before": {
+                  opacity: 1,
                 },
               }}
             >
               <Typography
                 sx={{
                   fontFamily: '"Playfair Display", serif',
-                  fontSize: { xs: "1.8rem", md: "2.2rem" },
+                  fontSize: { xs: "2rem", md: "2.5rem" },
                   fontWeight: 800,
                   color: "#fff",
                   lineHeight: 1,
-                  mb: 0.4,
+                  mb: 0.6,
+                  textShadow: "0 2px 8px rgba(0,0,0,0.2)",
                 }}
               >
                 {s.value}
@@ -251,8 +251,10 @@ export default function HeroSection() {
               <Typography
                 variant="caption"
                 sx={{
-                  color: "rgba(255,255,255,0.38)",
-                  letterSpacing: "0.05em",
+                  color: "rgba(255,255,255,0.55)",
+                  letterSpacing: "0.06em",
+                  fontWeight: 600,
+                  fontSize: "0.8rem",
                 }}
               >
                 {s.label}

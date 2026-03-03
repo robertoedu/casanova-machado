@@ -12,30 +12,24 @@ import { projects } from "../../data/projects";
 const featured = projects.slice(0, 3);
 
 // Card sobreposição: imagem de fundo + gradient escuro + conteúdo no rodapé
-function OverlayCard({ project }) {
+function OverlayCard({ project, tall = false }) {
   return (
     <Box
       component={Link}
       to={`/projetos/${project.slug}`}
       aria-label={`Ver projeto: ${project.title}`}
       sx={{
-        flex: {
-          xs: "1 1 100%",
-          sm: "1 1 calc(50% - 8px)",
-          md: "1 1 calc(33.33% - 11px)",
-        },
-        minWidth: 0,
         position: "relative",
         borderRadius: 4,
         overflow: "hidden",
-        height: { xs: 300, md: 420 },
+        height: tall ? { xs: 300, md: 540 } : { xs: 260, md: 260 },
         display: "block",
         textDecoration: "none",
         bgcolor: "primary.main",
         cursor: "pointer",
         /* zoom na imagem */
         "& .img-inner": {
-          transition: "transform 500ms cubic-bezier(0.25,0.46,0.45,0.94)",
+          transition: "transform 600ms cubic-bezier(0.25,0.46,0.45,0.94)",
         },
         "&:hover .img-inner": { transform: "scale(1.06)" },
         "&:hover .arrow-icon": { transform: "translate(3px, -3px)" },
@@ -158,9 +152,20 @@ export default function FeaturedProjectsSection() {
       title="Projetos em destaque"
       subtitle="Uma seleção do trabalho que mais nos orgulha — residências, escritórios e reformas com identidade própria."
     >
-      {/* Cards */}
-      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 2, mb: 5 }}>
-        {featured.map((p) => (
+      {/* Layout assimétrico: 1 grande à esquerda + 2 menores empilhados à direita */}
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", md: "1.4fr 1fr" },
+          gridTemplateRows: { md: "auto auto" },
+          gap: 2,
+          mb: 5,
+        }}
+      >
+        <Box sx={{ gridRow: { md: "1 / 3" } }}>
+          <OverlayCard project={featured[0]} tall />
+        </Box>
+        {featured.slice(1).map((p) => (
           <OverlayCard key={p.slug} project={p} />
         ))}
       </Box>

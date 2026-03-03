@@ -3,7 +3,7 @@
 // Variantes: default | alt | dark
 // Aceita prop id para anchor scroll da navbar
 // ============================================================
-import { Box, Container, Typography, Stack } from "@mui/material";
+import { Box, Container, Typography } from "@mui/material";
 
 const BG = {
   default: "background.default",
@@ -25,7 +25,6 @@ export default function Section({
   const isDark = variant === "dark";
   const textColor = isDark ? "#fff" : "text.primary";
   const mutedColor = isDark ? "rgba(255,255,255,0.55)" : "text.secondary";
-  const labelColor = isDark ? "rgba(255,255,255,0.42)" : "secondary.main";
 
   return (
     <Box
@@ -44,27 +43,37 @@ export default function Section({
             }}
           >
             {label && (
-              <Stack
-                direction="row"
-                alignItems="center"
-                spacing={1}
-                justifyContent={centered ? "center" : "flex-start"}
-                sx={{ mb: 1.5 }}
+              <Box
+                sx={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  bgcolor: isDark
+                    ? "rgba(255,255,255,0.1)"
+                    : "rgba(155,117,64,0.08)",
+                  border: "1px solid",
+                  borderColor: isDark
+                    ? "rgba(255,255,255,0.15)"
+                    : "rgba(155,117,64,0.2)",
+                  px: 2,
+                  py: 0.6,
+                  borderRadius: "999px",
+                  mb: 2,
+                  justifyContent: centered ? "center" : "flex-start",
+                }}
               >
-                {!centered && (
-                  <Box
-                    sx={{
-                      width: 22,
-                      height: 2,
-                      bgcolor: "secondary.main",
-                      flexShrink: 0,
-                    }}
-                  />
-                )}
-                <Typography variant="subtitle1" sx={{ color: labelColor }}>
+                <Typography
+                  variant="caption"
+                  sx={{
+                    color: isDark ? "rgba(255,255,255,0.7)" : "secondary.main",
+                    fontWeight: 700,
+                    letterSpacing: "0.1em",
+                    fontSize: "0.68rem",
+                    textTransform: "uppercase",
+                  }}
+                >
                   {label}
                 </Typography>
-              </Stack>
+              </Box>
             )}
             {title && (
               <Typography

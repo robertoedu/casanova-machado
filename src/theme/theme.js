@@ -1,50 +1,62 @@
 import { createTheme, alpha } from "@mui/material/styles";
 
 // ============================================================
-// PALETA — escritório premium arq+eng
+// PALETA — Concreto Quente + Bronze Estrutural
+// Referências: concreto, aço, latão, papel de projeto
 // ============================================================
 const RAW = {
-  graphite: "#0B0F14",
-  teal: "#2F5D50",
-  tealLight: "#3D7A68",
-  tealDark: "#1E3D35",
-  offWhite: "#F5F3EE",
-  paperWhite: "#FFFFFF",
-  altBg: "#EDECEA",
-  textPrimary: "#111827",
-  wa: "#25D366",
-  waDark: "#1EBE5D",
+  // Concreto escuro — primário
+  concrete:      "#18161A",   // quase-preto, concreto em sombra
+  concreteLight: "#2C2A2F",   // concreto médio
+  concreteDark:  "#0C0B0E",   // concreto profundo
+
+  // Bronze estrutural — secundário (latão arquitetônico / cobre envelhecido)
+  bronze:        "#9B7540",   // bronze quente
+  bronzeLight:   "#B8924F",   // bronze claro / cobre
+  bronzeDark:    "#7A5B2E",   // bronze escuro / mogno
+
+  // Fundos — papel de projeto / linho / cimento claro
+  linen:         "#F6F4EF",   // papel de projeto, creme quente
+  linenDark:     "#EBE8E0",   // linho escuro / concreto claro
+  white:         "#FFFFFF",
+
+  // Texto
+  ink:           "#1C1A17",   // tinta quente sobre papel
+
+  // WhatsApp
+  wa:            "#25D366",
+  waDark:        "#1EBE5D",
 };
 
 const palette = {
   primary: {
-    main: RAW.graphite,
-    light: "#1E2530",
-    dark: "#000",
+    main: RAW.concrete,
+    light: RAW.concreteLight,
+    dark: RAW.concreteDark,
     contrastText: "#fff",
   },
   secondary: {
-    main: RAW.teal,
-    light: RAW.tealLight,
-    dark: RAW.tealDark,
+    main: RAW.bronze,
+    light: RAW.bronzeLight,
+    dark: RAW.bronzeDark,
     contrastText: "#fff",
   },
   background: {
-    default: RAW.offWhite,
-    paper: RAW.paperWhite,
-    alt: RAW.altBg,
+    default: RAW.linen,
+    paper: RAW.white,
+    alt: RAW.linenDark,
   },
   text: {
-    primary: RAW.textPrimary,
-    secondary: alpha(RAW.textPrimary, 0.65),
-    disabled: alpha(RAW.textPrimary, 0.38),
+    primary: RAW.ink,
+    secondary: alpha(RAW.ink, 0.62),
+    disabled: alpha(RAW.ink, 0.36),
   },
   whatsapp: {
     main: RAW.wa,
     dark: RAW.waDark,
     contrastText: "#fff",
   },
-  divider: alpha(RAW.textPrimary, 0.08),
+  divider: alpha(RAW.ink, 0.1),
 };
 
 // ============================================================
@@ -140,9 +152,9 @@ const theme = createTheme({
         "*, *::before, *::after": { boxSizing: "border-box" },
         "html, body": { scrollBehavior: "smooth" },
         img: { maxWidth: "100%", display: "block" },
-        "::selection": { background: alpha(RAW.teal, 0.18) },
+        "::selection": { background: alpha(RAW.bronze, 0.18) },
         ":focus-visible": {
-          outline: `2px solid ${RAW.teal}`,
+          outline: `2px solid ${RAW.bronze}`,
           outlineOffset: "3px",
         },
       },
@@ -157,7 +169,7 @@ const theme = createTheme({
           fontWeight: 600,
           transition: "all 220ms ease",
           "&:focus-visible": {
-            outline: `2px solid ${RAW.teal}`,
+            outline: `2px solid ${RAW.bronze}`,
             outlineOffset: "3px",
           },
         },
@@ -201,16 +213,16 @@ const theme = createTheme({
         root: {
           "& .MuiOutlinedInput-root": {
             borderRadius: 8,
-            backgroundColor: RAW.paperWhite,
+            backgroundColor: RAW.white,
             "&:hover .MuiOutlinedInput-notchedOutline": {
-              borderColor: RAW.teal,
+              borderColor: RAW.bronze,
             },
             "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-              borderColor: RAW.teal,
+              borderColor: RAW.bronze,
               borderWidth: "1px",
             },
             "&.Mui-focused": {
-              boxShadow: `0 0 0 3px ${alpha(RAW.teal, 0.14)}`,
+              boxShadow: `0 0 0 3px ${alpha(RAW.bronze, 0.14)}`,
             },
           },
         },
@@ -222,7 +234,7 @@ const theme = createTheme({
         root: {
           boxShadow: "0 4px 20px rgba(0,0,0,0.18)",
           "&:focus-visible": {
-            outline: `2px solid ${RAW.teal}`,
+            outline: `2px solid ${RAW.bronze}`,
             outlineOffset: "3px",
           },
         },

@@ -28,7 +28,7 @@ export default function CTASection({
           position: "absolute",
           inset: 0,
           backgroundImage:
-            "radial-gradient(circle at 80% 50%, rgba(47,93,80,0.18) 0%, transparent 55%)",
+            "radial-gradient(circle at 80% 50%, rgba(155,117,64,0.18) 0%, transparent 55%)",
           pointerEvents: "none",
         },
       }}
