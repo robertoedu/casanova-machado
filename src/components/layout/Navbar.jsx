@@ -25,14 +25,14 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import { WHATSAPP_URL } from "../../constants";
 
 const ANCHOR_LINKS = [
-  { label: "Serviços",    href: "/#servicos",    id: "servicos" },
-  { label: "Quem somos", href: "/#quem-somos",  id: "quem-somos" },
-  { label: "Manifesto",  href: "/#manifesto",   id: "manifesto" },
-  { label: "Contato",    href: "/#contato",     id: "contato" },
+  { label: "Serviços", href: "/#servicos", id: "servicos" },
+  { label: "Quem somos", href: "/#quem-somos", id: "quem-somos" },
+  { label: "Manifesto", href: "/#manifesto", id: "manifesto" },
+  { label: "Contato", href: "/#contato", id: "contato" },
 ];
 
 const MOBILE_NAV = [
-  { label: "Início",   to: "/",         isRoute: true },
+  { label: "Início", to: "/", isRoute: true },
   { label: "Projetos", to: "/projetos", isRoute: true },
   ...ANCHOR_LINKS.map(({ label, href }) => ({ label, href })),
 ];
@@ -92,35 +92,49 @@ export default function Navbar() {
         }}
       >
         <Container>
-          <Toolbar disableGutters sx={{ minHeight: { xs: 62, md: 70 }, gap: 0.5 }}>
-
+          <Toolbar
+            disableGutters
+            sx={{ minHeight: { xs: 62, md: 70 }, gap: 0.5 }}
+          >
             {/* LOGO */}
-            <Box component={Link} to="/" sx={{ textDecoration: "none", mr: "auto", flexShrink: 0 }}>
-              <Typography sx={{
-                fontFamily: '"Playfair Display", serif',
-                fontWeight: 800,
-                fontSize: { xs: "0.97rem", md: "1.05rem" },
-                color: "primary.main",
-                lineHeight: 1.1,
-              }}>
+            <Box
+              component={Link}
+              to="/"
+              sx={{ textDecoration: "none", mr: "auto", flexShrink: 0 }}
+            >
+              <Typography
+                sx={{
+                  fontFamily: '"Playfair Display", serif',
+                  fontWeight: 800,
+                  fontSize: { xs: "0.97rem", md: "1.05rem" },
+                  color: "primary.main",
+                  lineHeight: 1.1,
+                }}
+              >
                 Casanova Machado
               </Typography>
-              <Typography sx={{
-                display: "block",
-                fontSize: "0.56rem",
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: "text.disabled",
-                fontFamily: '"Inter", sans-serif',
-                fontWeight: 500,
-                mt: "2px",
-              }}>
+              <Typography
+                sx={{
+                  display: "block",
+                  fontSize: "0.56rem",
+                  letterSpacing: "0.16em",
+                  textTransform: "uppercase",
+                  color: "text.disabled",
+                  fontFamily: '"Inter", sans-serif',
+                  fontWeight: 500,
+                  mt: "2px",
+                }}
+              >
                 Arquitetura &amp; Engenharia
               </Typography>
             </Box>
 
             {/* LINKS DESKTOP */}
-            <Stack direction="row" alignItems="center" sx={{ display: { xs: "none", md: "flex" } }}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              sx={{ display: { xs: "none", md: "flex" } }}
+            >
               <Button
                 component={NavLink}
                 to="/projetos"
@@ -153,24 +167,32 @@ export default function Navbar() {
                         borderRadius: 1,
                         textTransform: "none",
                         transition: "color 250ms ease",
-                        "&:hover": { color: "primary.main", bgcolor: "transparent" },
+                        "&:hover": {
+                          color: "primary.main",
+                          bgcolor: "transparent",
+                        },
                       }}
                     >
                       {label}
                     </Button>
                     {/* Indicador sublinear animado */}
-                    <Box sx={{
-                      position: "absolute",
-                      bottom: 4,
-                      left: "50%",
-                      transform: isActive ? "translateX(-50%) scaleX(1)" : "translateX(-50%) scaleX(0)",
-                      transformOrigin: "center",
-                      width: "60%",
-                      height: "2px",
-                      borderRadius: "1px",
-                      bgcolor: "secondary.main",
-                      transition: "transform 320ms cubic-bezier(0.4, 0, 0.2, 1)",
-                    }} />
+                    <Box
+                      sx={{
+                        position: "absolute",
+                        bottom: 4,
+                        left: "50%",
+                        transform: isActive
+                          ? "translateX(-50%) scaleX(1)"
+                          : "translateX(-50%) scaleX(0)",
+                        transformOrigin: "center",
+                        width: "60%",
+                        height: "2px",
+                        borderRadius: "1px",
+                        bgcolor: "secondary.main",
+                        transition:
+                          "transform 320ms cubic-bezier(0.4, 0, 0.2, 1)",
+                      }}
+                    />
                   </Box>
                 );
               })}
@@ -186,10 +208,16 @@ export default function Navbar() {
               disableElevation
               sx={{
                 display: { xs: "none", md: "inline-flex" },
-                ml: 2, bgcolor: "#25D366", color: "#fff",
-                fontWeight: 600, fontSize: "0.82rem",
-                px: 2, py: "8px", borderRadius: "6px",
-                textTransform: "none", flexShrink: 0,
+                ml: 2,
+                bgcolor: "#25D366",
+                color: "#fff",
+                fontWeight: 600,
+                fontSize: "0.82rem",
+                px: 2,
+                py: "8px",
+                borderRadius: "6px",
+                textTransform: "none",
+                flexShrink: 0,
                 transition: "all 220ms ease",
                 "&:hover": {
                   bgcolor: "#1EBE5D",
@@ -232,30 +260,39 @@ export default function Navbar() {
         }}
       >
         {/* HEADER */}
-        <Box sx={{
-          px: 3, pt: 3, pb: 2.5,
-          display: "flex", alignItems: "flex-start",
-          justifyContent: "space-between",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
-        }}>
+        <Box
+          sx={{
+            px: 3,
+            pt: 3,
+            pb: 2.5,
+            display: "flex",
+            alignItems: "flex-start",
+            justifyContent: "space-between",
+            borderBottom: "1px solid rgba(255,255,255,0.06)",
+          }}
+        >
           <Box>
-            <Typography sx={{
-              fontFamily: '"Playfair Display", serif',
-              fontWeight: 800,
-              fontSize: "1.1rem",
-              color: "#fff",
-              lineHeight: 1.15,
-            }}>
+            <Typography
+              sx={{
+                fontFamily: '"Playfair Display", serif',
+                fontWeight: 800,
+                fontSize: "1.1rem",
+                color: "#fff",
+                lineHeight: 1.15,
+              }}
+            >
               Casanova Machado
             </Typography>
-            <Typography sx={{
-              fontSize: "0.6rem",
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: "secondary.main",
-              fontWeight: 600,
-              mt: "4px",
-            }}>
+            <Typography
+              sx={{
+                fontSize: "0.6rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "secondary.main",
+                fontWeight: 600,
+                mt: "4px",
+              }}
+            >
               Arquitetura &amp; Engenharia
             </Typography>
           </Box>
@@ -275,14 +312,16 @@ export default function Navbar() {
 
         {/* LABEL NAVEGAÇÃO */}
         <Box sx={{ px: 3, pt: 3 }}>
-          <Typography sx={{
-            fontSize: "0.6rem",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: "rgba(255,255,255,0.22)",
-            fontWeight: 600,
-            mb: 1.5,
-          }}>
+          <Typography
+            sx={{
+              fontSize: "0.6rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: "rgba(255,255,255,0.22)",
+              fontWeight: 600,
+              mb: 1.5,
+            }}
+          >
             Navegação
           </Typography>
         </Box>
@@ -303,13 +342,17 @@ export default function Navbar() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  px: 2, py: 1.4, mb: 0.5,
+                  px: 2,
+                  py: 1.4,
+                  mb: 0.5,
                   borderRadius: 2,
                   textDecoration: "none",
                   cursor: "pointer",
                   bgcolor: isActive ? alpha("#9B7540", 0.15) : "transparent",
                   border: "1px solid",
-                  borderColor: isActive ? alpha("#9B7540", 0.35) : "transparent",
+                  borderColor: isActive
+                    ? alpha("#9B7540", 0.35)
+                    : "transparent",
                   transition: "all 220ms ease",
                   "&:hover": {
                     bgcolor: "rgba(255,255,255,0.05)",
@@ -321,21 +364,29 @@ export default function Navbar() {
                   },
                 }}
               >
-                <Typography sx={{
-                  fontSize: "0.97rem",
-                  fontWeight: isActive ? 700 : 400,
-                  color: isActive ? "secondary.light" : "rgba(255,255,255,0.72)",
-                  fontFamily: '"Inter", sans-serif',
-                  transition: "color 220ms ease",
-                }}>
+                <Typography
+                  sx={{
+                    fontSize: "0.97rem",
+                    fontWeight: isActive ? 700 : 400,
+                    color: isActive
+                      ? "secondary.light"
+                      : "rgba(255,255,255,0.72)",
+                    fontFamily: '"Inter", sans-serif',
+                    transition: "color 220ms ease",
+                  }}
+                >
                   {label}
                 </Typography>
-                <ArrowForwardIcon sx={{
-                  fontSize: "0.85rem",
-                  color: isActive ? "secondary.main" : "rgba(255,255,255,0.2)",
-                  transition: "all 220ms ease",
-                  transform: isActive ? "translateX(2px)" : "none",
-                }} />
+                <ArrowForwardIcon
+                  sx={{
+                    fontSize: "0.85rem",
+                    color: isActive
+                      ? "secondary.main"
+                      : "rgba(255,255,255,0.2)",
+                    transition: "all 220ms ease",
+                    transform: isActive ? "translateX(2px)" : "none",
+                  }}
+                />
               </Box>
             );
           })}
@@ -344,15 +395,18 @@ export default function Navbar() {
         {/* RODAPÉ */}
         <Box sx={{ px: 2.5, pt: 2, pb: 3 }}>
           <Divider sx={{ borderColor: "rgba(255,255,255,0.06)", mb: 3 }} />
-          <Typography sx={{
-            fontSize: "0.72rem",
-            color: "rgba(255,255,255,0.22)",
-            fontStyle: "italic",
-            fontFamily: '"Playfair Display", serif',
-            lineHeight: 1.6,
-            px: 0.5,
-          }}>
-            "Do conceito ao acabamento, com arquitetura e engenharia integradas."
+          <Typography
+            sx={{
+              fontSize: "0.72rem",
+              color: "rgba(255,255,255,0.22)",
+              fontStyle: "italic",
+              fontFamily: '"Playfair Display", serif',
+              lineHeight: 1.6,
+              px: 0.5,
+            }}
+          >
+            "Do conceito ao acabamento, com arquitetura e engenharia
+            integradas."
           </Typography>
         </Box>
       </Drawer>
