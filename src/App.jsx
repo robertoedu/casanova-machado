@@ -2,6 +2,7 @@ import { useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider, CssBaseline, Fab, Tooltip } from "@mui/material";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import LandingPage from "./pages/LandingPage";
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/projetos/:slug" element={<ProjectDetailPage />} />
         </Routes>
         <Footer />
+        <Analytics />
 
         {/* FAB WhatsApp flutuante — fixo bottom-right */}
         <Tooltip title="Solicitar orçamento" placement="left">
