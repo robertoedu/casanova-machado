@@ -26,8 +26,8 @@ import { WHATSAPP_URL } from "../../constants";
 
 const ANCHOR_LINKS = [
   { label: "Serviços", href: "/#servicos", id: "servicos" },
+  { label: "Processo", href: "/#processo", id: "processo" },
   { label: "Quem somos", href: "/#quem-somos", id: "quem-somos" },
-  { label: "Manifesto", href: "/#manifesto", id: "manifesto" },
   { label: "Contato", href: "/#contato", id: "contato" },
 ];
 

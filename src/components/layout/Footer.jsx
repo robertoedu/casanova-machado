@@ -19,8 +19,8 @@ const LINKS = [
   { label: "Início", to: "/" },
   { label: "Projetos", to: "/projetos" },
   { label: "Serviços", href: "/#servicos" },
+  { label: "Processo", href: "/#processo" },
   { label: "Quem somos", href: "/#quem-somos" },
-  { label: "Manifesto", href: "/#manifesto" },
 ];
 
 export default function Footer() {

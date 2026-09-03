@@ -1,7 +1,7 @@
 // ============================================================
 // FeaturedProjectsSection — cards overlay com zoom e gradient
 // ============================================================
-import { Box, Typography, Chip, Stack, Container } from "@mui/material";
+import { Box, Typography, Stack } from "@mui/material";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import NorthEastIcon from "@mui/icons-material/NorthEast";
 import { Link } from "react-router-dom";
@@ -60,25 +60,6 @@ function OverlayCard({ project, tall = false }) {
         }}
       />
 
-      {/* Badge categoria */}
-      {project.category && (
-        <Chip
-          label={project.category}
-          size="small"
-          sx={{
-            position: "absolute",
-            top: 16,
-            left: 16,
-            bgcolor: "secondary.main",
-            color: "#fff",
-            fontWeight: 700,
-            fontSize: "0.66rem",
-            height: 22,
-            backdropFilter: "blur(8px)",
-          }}
-        />
-      )}
-
       {/* Conteúdo rodapé */}
       <Box
         sx={{
@@ -95,19 +76,18 @@ function OverlayCard({ project, tall = false }) {
           alignItems="flex-end"
         >
           <Box>
-            {project.areaM2 && (
-              <Typography
-                variant="caption"
-                sx={{
-                  color: "rgba(255,255,255,0.45)",
-                  display: "block",
-                  mb: 0.5,
-                  letterSpacing: "0.05em",
-                }}
-              >
-                {project.areaM2} m²
-              </Typography>
-            )}
+            <Typography
+              sx={{
+                color: "rgba(255,255,255,0.58)",
+                display: "block",
+                mb: 0.55,
+                fontSize: "0.72rem",
+                letterSpacing: "0.08em",
+                textTransform: "uppercase",
+              }}
+            >
+              {project.category}
+            </Typography>
             <Typography
               sx={{
                 fontFamily: '"Playfair Display", serif',

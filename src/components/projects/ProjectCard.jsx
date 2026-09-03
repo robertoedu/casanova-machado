@@ -1,108 +1,81 @@
-// ============================================================
-// ProjectCard — card MUI com CardMedia + badge de categoria
-// ============================================================
-import {
-  Card,
-  CardMedia,
-  CardContent,
-  CardActionArea,
-  Typography,
-  Chip,
-  Stack,
-} from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { Link } from "react-router-dom";
 
-export default function ProjectCard({ project }) {
-  const cover = project.images?.[0] || "";
-
+export default function ProjectCard({ project, priority = false }) {
   return (
-    <Card
+    <Box
+      component={Link}
+      to={`/projetos/${project.slug}`}
+      aria-label={`Abrir projeto ${project.title}`}
       sx={{
-        height: "100%",
-        display: "flex",
-        flexDirection: "column",
-        borderRadius: 3,
-        overflow: "hidden",
-        transition: "transform 280ms ease, box-shadow 280ms ease",
-        "&:hover": {
-          transform: "translateY(-6px)",
-          boxShadow: 8,
-        },
+        display: "block",
+        color: "inherit",
+        textDecoration: "none",
+        "&:hover img": { transform: "scale(1.015)" },
+        "&:hover .project-arrow": { transform: "translate(3px, -3px)" },
       }}
     >
-      <CardActionArea
-        component={Link}
-        to={`/projetos/${project.slug}`}
-        sx={{ flexGrow: 1 }}
+      <Box
+        sx={{
+          overflow: "hidden",
+          bgcolor: "background.alt",
+          aspectRatio: priority ? { xs: "4 / 3", md: "16 / 11" } : "4 / 3",
+        }}
       >
-        {cover ? (
-          <CardMedia
-            component="img"
-            image={cover}
-            alt={project.title}
-            sx={{ height: 220, objectFit: "cover" }}
-          />
-        ) : (
-          /* placeholder quando não há imagem real */
-          <Stack
-            alignItems="center"
-            justifyContent="center"
-            sx={{
-              height: 220,
-              bgcolor: "primary.main",
-            }}
-          >
-            <Typography
-              variant="caption"
-              sx={{ color: "rgba(255,255,255,0.18)", letterSpacing: "0.08em" }}
-            >
-              IMAGEM EM BREVE
-            </Typography>
-          </Stack>
-        )}
+        <Box
+          component="img"
+          src={project.cover}
+          alt={project.title}
+          sx={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transition: "transform 500ms ease",
+          }}
+        />
+      </Box>
 
-        <CardContent sx={{ pt: 2, pb: "16px !important" }}>
-          <Stack direction="row" spacing={1} sx={{ mb: 1.5 }} flexWrap="wrap">
-            {project.category && (
-              <Chip
-                label={project.category}
-                size="small"
-                sx={{
-                  bgcolor: "secondary.main",
-                  color: "#fff",
-                  fontSize: "0.68rem",
-                  fontWeight: 600,
-                  height: 20,
-                }}
-              />
-            )}
-            {project.areaM2 && (
-              <Chip
-                label={`${project.areaM2} m²`}
-                size="small"
-                variant="outlined"
-                sx={{ fontSize: "0.68rem", height: 20 }}
-              />
-            )}
-          </Stack>
-
+      <Box sx={{ pt: 2.25, pb: 1 }}>
+        <Typography
+          sx={{
+            mb: 0.75,
+            color: "text.secondary",
+            fontSize: "0.8rem",
+            letterSpacing: "0.08em",
+            textTransform: "uppercase",
+          }}
+        >
+          {project.category}
+        </Typography>
+        <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
           <Typography
-            variant="h4"
-            sx={{ mb: 0.75, fontFamily: '"Playfair Display", serif' }}
+            component="h2"
+            sx={{
+              fontFamily: '"Playfair Display", serif',
+              fontSize: { xs: "1.55rem", md: priority ? "2rem" : "1.65rem" },
+              lineHeight: 1.15,
+            }}
           >
             {project.title}
           </Typography>
-
-          {project.short && (
-            <Typography
-              variant="body2"
-              sx={{ color: "text.secondary", lineHeight: 1.55 }}
-            >
-              {project.short}
-            </Typography>
-          )}
-        </CardContent>
-      </CardActionArea>
-    </Card>
+          <ArrowOutwardIcon
+            className="project-arrow"
+            sx={{ mt: 0.3, fontSize: "1.2rem", transition: "transform 200ms ease" }}
+          />
+        </Box>
+        <Typography
+          sx={{
+            mt: 1.1,
+            maxWidth: 560,
+            color: "text.secondary",
+            fontSize: "0.95rem",
+            lineHeight: 1.65,
+          }}
+        >
+          {project.short}
+        </Typography>
+      </Box>
+    </Box>
   );
 }
